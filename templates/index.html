@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SQL Syntax Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>SQL Syntax Analyzer</h1>
+            <p>Compiler Design Mini Project</p>
+        </header>
+
+        <section class="editor-section">
+
+            <h2>Enter SQL Query</h2>
+
+            <textarea id="sqlQuery"
+                placeholder="Enter your SQL query here...">SELECT name, age
+FROM students
+WHERE age > 20;</textarea>
+
+            <div class="buttons">
+                <button onclick="analyzeQuery()">
+                    Analyze Query
+                </button>
+
+                <button class="clear-btn"
+                        onclick="clearQuery()">
+                    Clear
+                </button>
+            </div>
+
+        </section>
+
+        <section class="result-section">
+
+            <h2>Analysis Result</h2>
+
+            <div id="status" class="status">
+                Waiting for SQL query...
+            </div>
+
+            <div id="errorBox"></div>
+
+            <div id="queryInfo"></div>
+
+            <h3>Lexical Analysis - Tokens</h3>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Token Type</th>
+                            <th>Value</th>
+                            <th>Line</th>
+                            <th>Position</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tokenTable">
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Abstract Syntax Tree</h3>
+
+            <pre id="astTree">AST will appear here...</pre>
+
+            <h3>AST Structure (JSON)</h3>
+
+            <pre id="astJson">AST JSON will appear here...</pre>
+
+        </section>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}">
+    </script>
+
+</body>
+</html>
